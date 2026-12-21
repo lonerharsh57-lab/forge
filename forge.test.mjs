@@ -72,3 +72,13 @@ test('all existing views render and progression/rank logic works',async()=>{
   assert(validSnapshot(db));
   `,{assert,app:{},menu:{},window:{},localStorage:{getItem(){},setItem(){}},setInterval(){}});
 });
+test('rank animation is optional and journal keys stay compatible',async()=>{
+  const html=await (await worker.fetch(new Request(origin+'/'),{})).text();
+  assert(html.includes('forge-v1'));
+  assert(html.includes('forge-motion-v1'));
+  assert(html.includes('prefers-reduced-motion'));
+  assert(html.includes('cancelAnimationFrame'));
+  assert(html.includes('hero-canvas'));
+  const sw=await (await worker.fetch(new Request(origin+'/sw.js'),{})).text();
+  assert(sw.includes('forge-shell-v3'));
+});
