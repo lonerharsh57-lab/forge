@@ -1,0 +1,7 @@
+/node_modules/
+/dist/
+/.forge-preview/
+/*.zip
+*.sqlite*
+.env*
+!.env.example
