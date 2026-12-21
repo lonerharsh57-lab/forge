@@ -116,8 +116,8 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3.2vw,46px);font-weight:400;letter-s
 .hero:hover{border-color:#adcefb46}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1px 1px at 55% 20%,#e5ebff75,transparent),radial-gradient(1px 1px at 94% 76%,#e5ebff63,transparent),radial-gradient(1px 1px at 72% 92%,#e5ebff4d,transparent),radial-gradient(1px 1px at 42% 62%,#e5ebff55,transparent),radial-gradient(1px 1px at 47% 9%,#e5ebff54,transparent),radial-gradient(1px 1px at 85% 12%,#e5ebff55,transparent)}
 .hero-copy{position:relative;z-index:2;width:min(52%,520px)}.hero-copy .tag{color:#c2cfde;font-size:13px;letter-spacing:.055em}.hero h2{color:#f4f7fc;font-size:clamp(40px,5vw,72px);font-weight:400;letter-spacing:-.06em;line-height:1.02;margin:7px 0 14px}.hero p{color:#aebed0;font-size:14px}.hero progress{max-width:370px;margin:13px 0 8px;height:5px;--c:var(--rank-color,#a7c9f6)}.hero .rank-action{border:1px solid #c6dfff35;background:#202b38a6;color:#e9f2ff;padding:9px 15px;margin-top:17px;font-size:14px}
-.hero-canvas{position:absolute;z-index:0;top:0;bottom:0;right:0;height:100%;width:63%;pointer-events:none}.motion-control{position:absolute;right:17px;bottom:15px;z-index:3;color:#b0bdca;background:#0c131c99;backdrop-filter:blur(8px);min-height:34px;font-size:12px;padding:7px 11px;border:1px solid #a5c0e02b}
-.week{margin:0 0 20px;gap:8px}.week button{flex:1;min-width:0;min-height:62px;line-height:1.3;background:linear-gradient(180deg,#141d29b0,#101720b0);color:#8799af;padding:9px 2px;font-size:13px;border-color:#a2c4ee18}.week b{display:block;font-size:20px;font-weight:400;color:#e4e9f0;margin-top:4px;font-variant-numeric:tabular-nums}.week .on{background:linear-gradient(145deg,#d8e5f6,#a9c4e7);color:#11223a;border-color:#cae3fd;box-shadow:0 6px 18px #193e6a55}.week .on b{color:#0e2036;font-weight:700}
+
+.week{margin:0 0 20px;gap:8px}.plan-heading{margin:0 0 8px}.plan-heading h2{font-size:17px}.plan-heading button{font-size:12px;padding:6px 10px;min-height:32px}.week-plan{display:block;color:inherit;font-size:11px;margin-top:4px;overflow-wrap:anywhere}.week button{flex:1;min-width:0;min-height:62px;line-height:1.3;background:linear-gradient(180deg,#141d29b0,#101720b0);color:#8799af;padding:9px 2px;font-size:13px;border-color:#a2c4ee18}.week b{display:block;font-size:20px;font-weight:400;color:#e4e9f0;margin-top:4px;font-variant-numeric:tabular-nums}.week .on{background:linear-gradient(145deg,#d8e5f6,#a9c4e7);color:#11223a;border-color:#cae3fd;box-shadow:0 6px 18px #193e6a55}.week .on b{color:#0e2036;font-weight:700}
 .grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:19px;align-items:start}.grid>div{min-width:0}
 section{background:linear-gradient(145deg,#141b25df,#101620e8);border:1px solid var(--line);border-radius:17px;padding:24px;margin:0 0 18px;box-shadow:0 14px 38px #0003,inset 0 1px #e1efff07;transition:border-color .22s}
 section:hover{border-color:#a8cbfa33}section>.spread>div>h2{font-size:25px;margin:.18rem 0}.item{border-top:1px solid #a5c1e11d;margin-top:17px;padding-top:17px}.item>.spread,.item.spread{min-height:40px}.icon{display:grid;place-items:center;width:42px;height:42px;background:#1b2a3b;color:#bfd7f3;flex-shrink:0;border:1px solid #a8c9ee21;border-radius:10px}.icon svg{width:24px}
@@ -126,69 +126,75 @@ progress{display:block;appearance:none;-webkit-appearance:none;width:100%;height
 .ring{width:116px;flex-shrink:0;aspect-ratio:1;display:grid;place-content:center;border-radius:50%;background:radial-gradient(closest-side,#131c27 83%,transparent 84%),conic-gradient(#9dc3f0 var(--n),#334153 0);text-align:center;box-shadow:0 0 30px #7192d515,inset 0 0 14px #90baff10}.ring b{font-size:27px;font-weight:400;font-variant-numeric:tabular-nums}.ring small{font-size:12px}
 .wrap{flex-wrap:wrap}label{display:grid;gap:6px;font-size:14px;flex:1;min-width:100px}form,.gap{margin-top:15px}dialog{background:linear-gradient(145deg,#192330,#111923);color:white;border:1px solid #bacde340;border-radius:18px;padding:22px;width:min(94%,510px);max-height:86dvh;overflow:auto;box-shadow:0 20px 90px #000b}dialog::backdrop{background:#02050bbd;backdrop-filter:blur(5px)}dialog[open]{animation:dialog-in .2s ease-out}@keyframes dialog-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #clock{position:fixed;z-index:20;bottom:19px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#d8e8ff;color:#142236;border-color:#d8e8ff;box-shadow:0 6px 35px #0009;font-weight:700}#clock:active{transform:translateX(-50%)}.next-target{color:#b7d5fc;background:#23385365;padding:10px 12px;border-radius:8px;border:1px solid #7298ca30;font-size:14px}
-@media(max-width:800px){header{height:63px;padding:0 4%;backdrop-filter:none;background:#0b1018}.brand{font-size:21px}.brandmark{width:29px;height:29px}.header-actions{gap:4px}.header-actions button{padding:7px 10px}#sync-status{max-width:136px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}nav{position:fixed;bottom:0;left:0;right:0;background:#101720f7;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 3% max(8px,env(safe-area-inset-bottom));z-index:14;justify-content:space-around;gap:3px}nav button{flex:1;font-size:12px;padding:10px 4px}nav button.on::after{left:15%;right:15%;bottom:1px}main{width:92%;margin-top:22px;margin-bottom:105px}.topline{gap:12px;align-items:center}.topline p{display:none}.date-tools{gap:5px}.date-tools input{width:142px;padding:6px 8px;font-size:14px}.date-tools .date-today{display:none}.hero{min-height:253px;padding:21px 19px;margin-bottom:17px;border-radius:17px}.hero h2{font-size:43px;margin:9px 0 10px}.hero-copy{width:58%}.hero-copy .tag{font-size:11px;letter-spacing:.03em}.hero p{font-size:13px}.hero-canvas{width:71%;right:-12%}.motion-control{right:11px;bottom:11px;min-height:32px;font-size:11px;padding:5px 8px}.hero .rank-action{padding:7px 12px;min-height:35px;margin-top:11px;font-size:13px}.grid{display:block}section{padding:17px;border-radius:14px}.week{gap:4px;margin-bottom:17px}.week button{font-size:12px;border-radius:8px;min-height:54px}.week b{font-size:17px}.row,.spread{gap:9px}#clock{bottom:77px}.item{margin-top:14px;padding-top:14px}.ring{width:103px}}
-@media(max-width:400px){h1{font-size:27px}.topline .date-tools input{width:126px}.hero h2{font-size:39px}.hero-copy{width:63%}.hero-canvas{right:-17%;width:78%}.hero .rank-action{font-size:12px}.header-actions #sync-status{font-size:11px}.week b{font-size:15px}}
+@media(max-width:800px){header{height:63px;padding:0 4%;backdrop-filter:none;background:#0b1018}.brand{font-size:21px}.brandmark{width:29px;height:29px}.header-actions{gap:4px}.header-actions button{padding:7px 10px}#sync-status{max-width:136px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}nav{position:fixed;bottom:0;left:0;right:0;background:#101720f7;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 3% max(8px,env(safe-area-inset-bottom));z-index:14;justify-content:space-around;gap:3px}nav button{flex:1;font-size:12px;padding:10px 4px}nav button.on::after{left:15%;right:15%;bottom:1px}main{width:92%;margin-top:22px;margin-bottom:105px}.topline{gap:12px;align-items:center}.topline p{display:none}.date-tools{gap:5px}.date-tools input{width:142px;padding:6px 8px;font-size:14px}.date-tools .date-today{display:none}.hero{min-height:253px;padding:21px 19px;margin-bottom:17px;border-radius:17px}.hero h2{font-size:43px;margin:9px 0 10px}.hero-copy{width:58%}.hero-copy .tag{font-size:11px;letter-spacing:.03em}.hero p{font-size:13px}.hero .rank-action{padding:7px 12px;min-height:35px;margin-top:11px;font-size:13px}.grid{display:block}section{padding:17px;border-radius:14px}.week{gap:4px;margin-bottom:17px}.week button{font-size:12px;border-radius:8px;min-height:54px}.week b{font-size:17px}.week-plan{font-size:9px;line-height:1.15}.row,.spread{gap:9px}#clock{bottom:77px}.item{margin-top:14px;padding-top:14px}.ring{width:103px}}
+@media(max-width:400px){h1{font-size:27px}.topline .date-tools input{width:126px}.hero h2{font-size:39px}.hero-copy{width:63%}.hero .rank-action{font-size:12px}.header-actions #sync-status{font-size:11px}.week b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Physique replaces the earlier decorative particle visualization. */
+.physique-hero{min-height:450px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;padding:27px 32px;align-items:center;background:radial-gradient(ellipse at 78% 43%,#243e5b70,transparent 55%),linear-gradient(117deg,#0e161f,#090f17 70%,#0b1520)}
+.physique-hero .hero-copy{width:100%;max-width:485px}.physique-hero .hero-copy h2{font-size:clamp(42px,4vw,64px)}.physique-hero .hero-copy>progress{max-width:350px}.avatar-buttons{gap:8px}.physique-hero .rank-action{margin-top:9px}.muscle-select-wrap{border-top:1px solid #adc4e728;margin-top:20px;padding-top:16px;max-width:360px}.muscle-select-wrap label{display:block;font-size:14px}.muscle-select-wrap select{margin-top:7px;min-height:40px}.muscle-info{margin-top:10px;font-size:14px}.physique-hero .avatar-note{font-size:13px;color:#a8b8cb;margin-top:8px;line-height:1.5}.muscle-rank-row button{min-height:36px;padding:6px 10px;font-size:13px}
+.physique-stage{isolation:isolate;position:relative;width:100%;height:430px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.physique-canvas{display:block;position:absolute;top:0;left:0;right:0;width:100%;height:calc(100% - 56px);touch-action:pan-y;cursor:grab;z-index:1;outline-offset:-3px}.physique-canvas:active{cursor:grabbing}.physique-floor{position:absolute;bottom:56px;left:20%;width:60%;height:25px;background:radial-gradient(ellipse,#7aa1c147 0%,#4f75921a 42%,transparent 72%);z-index:0;pointer-events:none}
+.avatar-caption{position:absolute;bottom:43px;color:#9eafc2;font-size:12px;letter-spacing:.04em;z-index:2;pointer-events:none}.avatar-status{position:absolute;top:48%;left:0;right:0;text-align:center;font-size:13px;color:#afc8e3;z-index:3;pointer-events:none}.avatar-controls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;position:relative;z-index:3;width:100%}.avatar-controls button{font-size:13px;padding:6px 10px;min-height:34px;background:#121e2bbd;color:#c1d3e7}.avatar-controls button[aria-pressed=true]{color:#f3f8ff;border-color:#93b7e277;background:#2b4057}
+@media(max-width:800px){.physique-hero{display:flex;flex-direction:column;align-items:stretch;padding:19px 17px;gap:3px;min-height:0}.physique-hero .hero-copy{width:100%;max-width:none;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px}.physique-hero .hero-copy .tag,.physique-hero .hero-copy>progress,.physique-hero .hero-copy>p{grid-column:1/-1}.physique-hero .hero-copy h2{font-size:44px;grid-column:1/-1}.avatar-buttons{grid-column:1/-1}.muscle-select-wrap{grid-column:1/-1;max-width:none;margin-top:12px;padding-top:12px}.physique-stage{height:400px}.physique-hero .hero-copy .tag{font-size:12px}.avatar-controls button{font-size:12px;min-height:35px}.avatar-caption{font-size:11px}.physique-hero .avatar-note{font-size:12px}}
+@media(max-width:390px){.physique-stage{height:350px}.physique-hero .hero-copy h2{font-size:37px}}
 
 </style>
 <header><a class="brand" href="/" aria-label="forge home"><span class="brandmark">f</span> forge<span class="branddot">.</span></a><nav id=menu></nav><div class="header-actions"><button id="sync-status" type=button>connecting…</button><button aria-label="profile" onclick="go(4)">profile</button></div></header><main><div id="sync-notice" hidden role="status"></div><div id=app></div></main><dialog id=box></dialog><button hidden id=clock onclick="until=0"></button>
 <script>
 // __MODEL__
-const exercises=[
-['incline dumbbell press','chest','keep feet planted and lower slowly to upper chest. log one dumbbell.'],
-['chest press','chest','align handles with mid chest. keep shoulders against the pad.'],
-['lateral raise','shoulders','lead with elbows to shoulder height. avoid swinging.'],
-['rope pushdown','triceps','keep elbows close and extend smoothly.'],
-['lat pulldown','back','draw elbows down toward your ribs without leaning back hard.'],
-['seated cable row','back','pull toward your waist with a steady torso.'],
-['reverse fly','rear delts','open arms with soft elbows and control the return.'],
-['hammer curl','biceps','palms inward. keep upper arms still.'],
-['goblet squat','quads','hold the weight close and track knees over toes.'],
-['romanian deadlift','hamstrings','push hips back with soft knees. stop before your back rounds.'],
-['leg curl','hamstrings','align knees with machine pivot and keep hips down.'],
-['calf raise','calves','pause at the top and lower slowly.'],
-['cable crunch','abs','bring ribs toward pelvis without pulling on your neck.'],
-['leg press','quads','keep hips on pad and feet flat throughout.'],
-['shoulder press','shoulders','keep ribs down and use a comfortable range.'],
-['dumbbell curl','biceps','keep wrists neutral and avoid swinging.'],
-['push-up','chest','brace from shoulders to heels. enter zero for bodyweight.'],
-['split squat','legs','keep front heel grounded. count reps per side.'],
-['glute bridge','glutes','squeeze glutes at the top without arching your back.']]
-const plans={'push':[0,1,2,3],pull:[4,5,6,7],'legs & abs':[8,9,10,11,12],upper:[0,4,14,5,3,15],lower:[13,9,17,11,12],'full body a':[8,0,5,10,2],'full body b':[9,4,16,13,7],recovery:[]}
 const foods=[['oats · dry',379,13.2,67.7,6.5],['whole milk',61,3.2,4.8,3.3],['banana',89,1.1,22.8,.3],['white rice · cooked',130,2.7,28,.3],['chicken breast · cooked',165,31,0,3.6],['egg · boiled',155,12.6,1.1,10.6],['lentils · cooked',116,9,20,.4],['plain yogurt',61,3.5,4.7,3.3],['peanut butter',588,25,20,50],['tomato',18,.9,3.9,.2],['firm tofu',144,17,2.8,8.7],['almonds',579,21,22,50]]
 const key='forge-v1',empty=()=>({sets:[],food:[],water:0}),date=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),today=()=>date(new Date()),shift=(n,k=day)=>{let d=new Date(k+'T12:00');d.setDate(d.getDate()+n);return date(d)},dow=k=>(new Date(k+'T12:00').getDay()+6)%7
 const initial=()=>({days:{},week:['push','pull','legs & abs','recovery','upper','lower','recovery'],weight:55,kcal:2300,protein:88,custom:[]});
 let db=initial(),day=today(),page=0,until=0;
 try{const raw=localStorage.getItem(key);if(raw){const parsed=JSON.parse(raw);if(validSnapshot(parsed))db=parsed;else {localStorage.setItem('forge-invalid-recovery-'+Date.now(),raw);console.warn('invalid local journal preserved separately')}}}catch(e){console.warn('journal storage unavailable',e.name)}
-const D=()=>db.days[day]??=empty(),all=()=>foods.concat(db.custom),routine=()=>D().plan||db.week[dow(day)],list=()=>D().moves||plans[routine()],sets=i=>D().sets.filter(s=>s.i===i),done=k=>db.days[k]?.finished,historyDays=()=>Object.keys(db.days).sort().reverse(),opts=(a,v)=>a.map((x,i)=>'<option '+(x===v?'selected':'')+'>'+x+'</option>').join(''),btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',bar=(x,y,c)=>'<progress style="--c:'+c+'" value="'+x+'" max="'+y+'"></progress>',field=(n,t,v,min=0,max=1000,step='any')=>'<label>'+t+'<input required type=number name="'+n+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"></label>',go=i=>{page=i;box.close();render();scrollTo(0,0)},save=()=>{if(window.forgeSync)window.forgeSync.save();else{try{localStorage.setItem(key,JSON.stringify(db))}catch{alert('storage unavailable. export a backup now.')}}render()},pop=h=>{box.innerHTML='<div style="text-align:right">'+btn('× close','box.close()')+'</div>'+h;box.showModal()}
+const D=()=>db.days[day]??=empty(),all=()=>foods.concat(db.custom),routine=()=>D().plan||db.week[dow(day)],list=()=>D().moves||[...new Set([...plans[routine()],...D().sets.map(x=>x.i)])],sets=i=>D().sets.filter(s=>s.i===i),done=k=>db.days[k]?.finished,historyDays=()=>Object.keys(db.days).sort().reverse(),opts=(a,v)=>a.map((x,i)=>'<option '+(x===v?'selected':'')+'>'+x+'</option>').join(''),btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',bar=(x,y,c)=>'<progress style="--c:'+c+'" value="'+x+'" max="'+y+'"></progress>',field=(n,t,v,min=0,max=1000,step='any')=>'<label>'+t+'<input required type=number name="'+n+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"></label>',go=i=>{page=i;box.close();render();scrollTo(0,0)},save=()=>{if(window.forgeSync)window.forgeSync.save();else{try{localStorage.setItem(key,JSON.stringify(db))}catch{alert('storage unavailable. export a backup now.')}}render()},pop=h=>{box.innerHTML='<div style="text-align:right">'+btn('× close','box.close()')+'</div>'+h;box.showModal()}
 const ranks=['iron','bronze','silver','gold','platinum','diamond','titanium'],levels=[0,3,8,16,28,44,64]
 const rankColors=['#c0c7d2','#dba889','#dce9f8','#f1d197','#a1d5e4','#aad0ff','#c7dfff']
-function hero(){let n=historyDays().filter(done).length,l=levels.findLastIndex(x=>n>=x),next=levels[l+1],color=rankColors[l];return '<article class="hero" style="--rank-color:'+color+'"><canvas class="hero-canvas" data-rank="'+l+'" aria-hidden="true"></canvas><div class="hero-copy"><span class="tag">current rank · '+n*100+' xp</span><h2 style="text-transform:capitalize">'+ranks[l]+'</h2>'+bar(next?n-levels[l]:1,next?next-levels[l]:1,color)+'<p>'+(next?next-n+' more session'+(next-n===1?'':'s')+' to '+ranks[l+1]:'top rank reached')+'</p>'+btn('view ranks','ladder()','rank-action')+'</div><button type="button" class="motion-control" aria-pressed="false" onclick="window.forgeMotion?.toggle()">pause motion</button></article>'}
+let avatarMuscle='all',avatarBaseline=false;
+function muscleDetail(id){
+ const m=muscleProgress(db)[id];
+ if(!m)return '<p class="avatar-note">shape reflects your muscle training ranks. it is a game illustration, not a measurement of your body.</p>';
+ return '<div class="spread muscle-info"><b>'+m.label+' · '+m.rank+'</b><small>'+m.days+' training day'+(m.days===1?'':'s')+'</small></div>'+bar(m.fraction,1,rankColors[m.level])+'<p class="avatar-note">'+(m.next===null?'top training rank reached':m.next+' qualifying day'+(m.next===1?'':'s')+' to '+muscleRankNames[m.level+1])+'</p>';
+}
+function selectMuscle(id){
+ if(id!=='all'&&!muscleGroups.some(g=>g[0]===id))return;
+ avatarMuscle=id;const select=document.getElementById('muscle-select'),detail=document.getElementById('muscle-detail');if(select)select.value=id;if(detail)detail.innerHTML=muscleDetail(id);window.forgeAvatar?.choose(id);
+}
+function compareAvatar(){avatarBaseline=!avatarBaseline;const b=document.querySelector('.compare-avatar');if(b){b.textContent=avatarBaseline?'show current':'compare with iron';b.setAttribute('aria-pressed',String(avatarBaseline))}window.forgeAvatar?.compare(avatarBaseline)}
+function muscleRanks(){
+ let p=muscleProgress(db);
+ pop('<h2>muscle ranks</h2><p class="gap">each muscle earns one training day when logged sets total at least two set credits. main muscles get one credit per set; assisting muscles get half. ranks reward consistency, not measured size or strength. missed days never remove progress.</p>'+muscleGroups.map(([id,label])=>{let m=p[id];return '<div class="item muscle-rank-row"><div class="spread"><b>'+label+'</b><span style="color:'+rankColors[m.level]+'">'+m.rank+'</span></div>'+bar(m.fraction,1,rankColors[m.level])+'<div class="spread"><small>'+m.days+' qualifying days</small>'+btn('show on avatar',"selectMuscle('"+id+"');box.close()")+'</div></div>'}).join(''))
+}
+function hero(){let n=historyDays().filter(done).length,l=levels.findLastIndex(x=>n>=x),next=levels[l+1],color=rankColors[l];
+ return '<article class="hero physique-hero" style="--rank-color:'+color+'"><div class="hero-copy"><span class="tag">overall rank · '+n*100+' xp</span><h2 style="text-transform:capitalize">'+ranks[l]+'</h2>'+bar(next?n-levels[l]:1,next?next-levels[l]:1,color)+'<p>'+(next?next-n+' more session'+(next-n===1?'':'s')+' to '+ranks[l+1]:'top rank reached')+'</p><div class="row wrap avatar-buttons">'+btn('rank ladder','ladder()','rank-action')+btn('muscle ranks','muscleRanks()','rank-action')+'</div><div class="muscle-select-wrap"><label for="muscle-select">inspect muscle<select id="muscle-select" onchange="selectMuscle(this.value)"><option value="all" '+(avatarMuscle==='all'?'selected':'')+'>all muscles</option>'+muscleGroups.map(([id,label])=>'<option value="'+id+'" '+(id===avatarMuscle?'selected':'')+'>'+label+'</option>').join('')+'</select></label><div id="muscle-detail">'+muscleDetail(avatarMuscle)+'</div></div></div><div class="physique-stage"><div class="physique-floor" aria-hidden="true"></div><canvas class="physique-canvas" tabindex="0" role="img" aria-label="interactive 3d training avatar. drag or use arrow keys to rotate."></canvas><div class="avatar-status" role="status">loading avatar…</div><div class="avatar-caption">drag to rotate</div><div class="avatar-controls"><button type="button" data-view="front" aria-pressed="true" onclick="window.forgeAvatar?.rotate(&quot;front&quot;)">front</button><button type="button" data-view="back" aria-pressed="false" onclick="window.forgeAvatar?.rotate(&quot;back&quot;)">back</button><button type="button" class="compare-avatar" aria-pressed="'+avatarBaseline+'" onclick="compareAvatar()">'+(avatarBaseline?'show current':'compare with iron')+'</button></div></div></article>'
+}
 function ladder(){pop('<h2>rank ladder</h2><p>100 xp per finished training day, once a day. rest days never cost xp.</p>'+ranks.map((r,i)=>'<div class="item spread"><b>'+r+'</b>'+levels[i]*100+' xp</div>').join(''))}
 const icon='<span class=icon><svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M8 24L24 8M3 18L14 29M18 3L29 14M2 23L9 30M23 2L30 9"/></svg></span>'
 function render(){
 let pages=['overview','workout','nutrition','progress','profile'],d=D(),start=shift(-dow(day))
 menu.innerHTML=pages.slice(0,4).map((t,i)=>'<button type="button" class="'+(page===i?'on':'')+'" '+(page===i?'aria-current="page" ':'')+'onclick="go('+i+')">'+t+'</button>').join('')
 const headings=['your overview','workout log','meal planner','your progress','your profile'];
-const titles=['training & nutrition','track your sets and reps','plan and log meals','your training history','settings & data'];
+const titles=['','track your sets and reps','plan and log meals','your training history','settings & data'];
 const dateTools=page<3?'<div class="date-tools">'+(day!==today()?btn('today','day=today();render()','date-today'):'')+'<input aria-label="selected day" class="day-select" type="date" value="'+day+'" onchange="if(this.value){day=this.value;render()}"></div>':'';
-const week=page<3?'<div class="week" aria-label="select training day">'+['mon','tue','wed','thu','fri','sat','sun'].map((t,i)=>{let k=shift(i,start);return '<button type="button" aria-pressed="'+(k===day)+'" class="'+(k===day?'on':'')+'" onclick="day=shift('+(i-dow(day))+');render()">'+t+'<b>'+Number(k.slice(-2))+(done(k)?' ✓':'')+'</b></button>'}).join('')+'</div>':'';
-app.innerHTML='<div class="spread topline"><div><h1>'+headings[page]+'</h1><p>'+titles[page]+'</p></div>'+dateTools+'</div>'+(page===0?hero():'')+week+
-(page===0?'<div class="grid"><div>'+work(false)+'</div><div>'+nutrition(false)+'<section><div class="spread"><h2>this week</h2>'+btn('edit','go(4)')+'</div>'+db.week.map((v,i)=>{let k=shift(i,start);return '<div class="spread item"><small>'+['mon','tue','wed','thu','fri','sat','sun'][i]+'</small><b>'+(db.days[k]?.plan||v)+'</b>'+btn(done(k)?'done':'view','day=shift('+(i-dow(day))+');go(1)')+'</div>'}).join('')+'</section></div></div>':page===1?work(true):page===2?nutrition(true):page===3?stats():profile());
-if(window.forgeMotion)window.forgeMotion.refresh();
+const week=page<3?'<div class="week" aria-label="select training day">'+['mon','tue','wed','thu','fri','sat','sun'].map((t,i)=>{let k=shift(i,start);return '<button type="button" aria-pressed="'+(k===day)+'" class="'+(k===day?'on':'')+'" onclick="day=shift('+(i-dow(day))+');render()">'+t+'<b>'+Number(k.slice(-2))+(done(k)?' ✓':'')+'</b>'+(page===0?'<small class="week-plan">'+(db.days[k]?.plan||db.week[i])+'</small>':'')+'</button>'}).join('')+'</div>':'';
+app.innerHTML='<div class="spread topline"><div><h1>'+headings[page]+'</h1><p>'+titles[page]+'</p></div>'+dateTools+'</div>'+(page===0?hero()+'<div class="spread plan-heading"><h2>this week</h2>'+btn('edit split','go(4)')+'</div>':'')+week+
+(page===0?'<div class="grid"><div>'+work(false)+'</div><div>'+nutrition(false)+'</div></div>':page===1?work(true):page===2?nutrition(true):page===3?stats():profile());
+if(window.forgeAvatar)window.forgeAvatar.refresh();
 }
 function work(full){
 let d=D(),a=list(),n=d.sets.length
-return '<section><div class=spread><div><span class=tag>'+(day===today()?'today’s workout':day)+'</span><h2>'+routine()+'</h2><p>'+a.length+' exercises · '+n+' sets logged</p></div>'+(full?btn('edit plan','edit()'):btn(done(day)?'review':n?'resume':'start workout','go(1)','primary'))+'</div>'+(full?'<p class=gap>warm up with lighter sets. aim for 3 × 8–12 with about 2 clean reps left. stop if dizzy or in pain.</p>':'')+(!a.length?'<p class=gap>take it easy today. try a comfortable walk or gentle mobility.</p>':'')+
-a.map(i=>{let e=exercises[i],s=sets(i);return '<div class=item><div class=spread><div class=row>'+icon+'<div><b>'+e[0]+'</b><br><small>'+e[1]+' · 3 × 8–12</small></div></div>'+(full&&!d.finished&&day<=today()?btn(s.length>=3?'extra set':'＋ set','logSet('+i+')'):'<small>'+s.length+'/3 sets</small>')+'</div>'+(full?'<p class=gap>'+e[2]+'</p>'+s.map((x,j)=>'<div class="spread gap">#'+(j+1)+'　'+x.k+' kg × '+x.r+' · '+x.left+' left '+(!d.finished?btn('undo','D().sets.splice('+d.sets.indexOf(x)+',1);save()'):'')+'</div>').join('')+'<div class="gap next-target">'+target(i).msg+'</div>':'')+'</div>'}).join('')+(full&&n?'<div class=item>'+btn(d.finished?'✓ completed · reopen':'finish workout　＋100 xp','D().finished=!D().finished;until=0;save()',d.finished?'':'primary')+'</div>':'')+'</section>'
+return '<section><div class=spread><div><span class=tag>'+(day===today()?'today’s workout':day)+'</span><h2>'+routine()+'</h2><p>'+a.length+' exercises · '+n+' sets logged</p></div>'+(full?btn('edit plan','edit()'):btn(done(day)?'review':n?'resume':'start workout','go(1)','primary'))+'</div>'+(full?'<p class=gap>warm up with lighter sets. use the listed rep range with about 2 clean reps left. stop if dizzy or in pain.</p>':'')+(!a.length?'<p class=gap>take it easy today. try a comfortable walk or gentle mobility.</p>':'')+
+a.map(i=>{let e=exercises[i],s=sets(i),rx=e[4];return '<div class=item><div class=spread><div class=row>'+icon+'<div><b>'+e[0]+'</b><br><small>'+e[1]+' · '+rx[0]+' × '+rx[1]+'–'+rx[2]+'</small></div></div>'+(full&&!d.finished&&day<=today()?btn(s.length>=rx[0]?'extra set':'＋ set','logSet('+i+')'):'<small>'+s.length+'/'+rx[0]+' sets</small>')+'</div>'+(full?'<p class=gap>'+e[2]+'</p>'+s.map((x,j)=>'<div class="spread gap">#'+(j+1)+'　'+x.k+' kg × '+x.r+' · '+x.left+' left '+(!d.finished?btn('undo','D().sets.splice('+d.sets.indexOf(x)+',1);save()'):'')+'</div>').join('')+'<div class="gap next-target">'+target(i).msg+'</div>':'')+'</div>'}).join('')+(full&&n?'<div class=item>'+btn(d.finished?'✓ completed · reopen':'finish workout　＋100 xp','D().finished=!D().finished;until=0;save()',d.finished?'':'primary')+'</div>':'')+'</section>'
 }
 function target(i){
-let s=sets(i),past=historyDays().find(k=>k<day&&db.days[k].sets.some(x=>x.i===i)),prev=past?db.days[past].sets.filter(x=>x.i===i):[],x=s.at(-1)||prev[0],fresh=!s.length||s.length>=3,base=s.length>=3?s:prev
-if(!x)return {k:'',r:8,msg:'first set · pick a comfortable load for 8 smooth reps.'}
-let k=x.k,r=x.r,tip='',label=s.length>=3?'next workout':s.length?'next set':'from '+past
-if(fresh&&base.length>=3&&base.every(y=>y.k===k&&y.r>=12&&y.left>=2)&&k>0){tip='try the smallest available increase above '+k+' kg if comfortable. ';r=8}
-else if(x.left<2||r<8){tip='rest longer. if needed, reduce the load or stop. ';r=Math.max(1,Math.min(r-1,10))}
-else r=Math.min(12,r+(fresh||x.left>=3?1:0))
+let rx=exercises[i][4],min=rx[1],max=rx[2],planned=rx[0],s=sets(i),past=historyDays().find(k=>k<day&&db.days[k].sets.some(x=>x.i===i)),prev=past?db.days[past].sets.filter(x=>x.i===i):[],x=s.at(-1)||prev[0],fresh=!s.length||s.length>=planned,base=s.length>=planned?s:prev
+if(!x)return {k:'',r:min,msg:'first set · pick a comfortable load for '+min+' smooth reps.'}
+let k=x.k,r=x.r,tip='',label=s.length>=planned?'next workout':s.length?'next set':'from '+past
+if(fresh&&base.length>=planned&&base.every(y=>y.k===k&&y.r>=max&&y.left>=2)&&k>0){tip='try the smallest available increase above '+k+' kg if comfortable. ';r=min}
+else if(x.left<2||r<min){tip='rest longer. if needed, reduce the load or stop. ';r=Math.max(1,Math.min(r-1,max-1))}
+else r=Math.min(max,r+(fresh||x.left>=3?1:0))
 return {k:tip?"":k,r,msg:label+' · '+tip+(tip?'aim for '+r+' clean reps':k+' kg × '+r+' reps')}}
 function logSet(i){let t=target(i);pop('<h2>'+exercises[i][0]+'</h2><p>'+t.msg+'</p><form onsubmit="record(event,'+i+')"><div class="row wrap">'+field('k','load (kg)',t.k)+field('r','reps',t.r,1,200,1)+field('left','reps left',2,0,10,1)+'</div><p class=gap>reps left = extra clean reps you could have done. use 0 kg for bodyweight.</p><button class="primary gap">save set & start rest</button></form>')}
 function record(e,i){e.preventDefault();let f=e.target.elements;D().plan=routine();D().moves=[...list()];D().sets.push({i,k:+f.k.value,r:+f.r.value,left:+f.left.value});until=Date.now()+120000;box.close();save()}
@@ -205,109 +211,9 @@ function sample(veg){if(D().food.length&&!confirm('append sample portions to thi
 function addFood(){pop('<h2>add food</h2><form onsubmit="event.preventDefault();D().food.push({i:this.food.selectedIndex,m:this.meal.selectedIndex,g:+this.grams.value,ate:this.eaten.checked});box.close();save()"><select name=meal>'+opts(meals)+'</select><select class=gap name=food>'+opts(all().map(x=>x[0]))+'</select>'+field('grams','grams',100,1,5000)+'<p class=gap><input style="width:auto" type=checkbox name=eaten '+(day<=today()?'checked':'')+'> already eaten</p><button class="primary gap">add to day</button></form>')}
 function customFood(){pop('<h2>label per 100 g</h2><form onsubmit="event.preventDefault();db.custom.push([this.title1.value,...Array.from(this.querySelectorAll(&quot;input[type=number]&quot;),x=>+x.value)]);save();addFood()"><input name=title1 required maxlength=40 pattern="[a-zA-Z0-9 ._]+" placeholder="food name (letters and numbers)">'+['kcal','protein g','carbs g','fat g'].map((x,i)=>field('v'+i,x,'',0,i?100:1000)).join('')+'<button class=gap>save food</button></form>')}
 function stats(){return hero()+'<section><h2>training history</h2>'+ (historyDays().filter(k=>db.days[k].sets.length||db.days[k].kg).map(k=>{let d=db.days[k];return '<div class="spread item"><div><b>'+k+' · '+(d.plan||'weigh-in')+'</b><p>'+d.sets.length+' sets · '+d.sets.reduce((v,x)=>v+x.r,0)+' reps '+(d.kg?' · '+d.kg+' kg':'')+'</p></div>'+btn('open','day=historyDays()['+historyDays().indexOf(k)+'];go(1)')+'</div>'}).join('')||'<p>log your first set or weigh-in to start.</p>')+'</section><section><h2>best logged loads</h2>'+exercises.map((e,i)=>{let x=historyDays().flatMap(k=>db.days[k].sets).filter(x=>x.i===i).sort((a,b)=>b.k-a.k||b.r-a.r)[0];return x?'<div class="spread item">'+e[0]+'<b>'+x.k+' kg × '+x.r+'</b></div>':''}).join('')+'</section>'}
-function profile(){return '<div class=grid><div><section><h2>daily targets</h2><p>example values until edited. set calories to your own target.</p><form onsubmit="event.preventDefault();db.weight=+this.mass.value;db.kcal=+this.energy.value;db.protein=+this.pro.value;save();go(0)"><div class="row wrap">'+field('mass','body weight kg',db.weight,30,350)+field('energy','kcal',db.kcal,1,10000)+field('pro','protein g',db.protein,1,600)+'</div><div class="row wrap gap">'+btn('use 1.6 g/kg','event.preventDefault();this.form.pro.value=Math.round(this.form.mass.value*1.6)')+'<button class=primary>save targets</button></div></form><form class=item onsubmit="event.preventDefault();D().kg=+this.mass.value;save();go(3)">'+field('mass','weigh-in · '+day,D().kg||db.weight,30,350)+'<button class=gap>log weight</button></form></section><section><h2>weekly split</h2><p>changes apply to days without a saved workout.</p><div class="row wrap gap">'+btn('3 days','db.week=[plans3,rest,plans4,rest,plans3,rest,rest];save()')+btn('5 days','resetWeek()')+'</div>'+db.week.map((x,i)=>'<label class=gap>'+['mon','tue','wed','thu','fri','sat','sun'][i]+'<select onchange="db.week['+i+']=this.value;save()">'+opts(Object.keys(plans),x)+'</select></label>').join('')+'</section></div><div><section><h2>research & limits</h2><p class=gap>for healthy adults. <a href="https://acsm.org/wp-content/uploads/2026/03/Resistance-Training-Position-Stand-infographic.pdf" target=_blank>acsm (2026)</a> recommends training major muscle groups at least twice a week. higher weekly volume around 10 sets per muscle can help muscle growth. build up gradually.</p><p class=gap><a target=_blank href="https://pubmed.ncbi.nlm.nih.gov/28698222/">morton et al. (2018)</a> found average gains in fat-free mass levelled off around 1.6 g protein/kg/day with resistance training. individual needs vary.</p><p class=gap>food values are rounded estimates per 100 g. compare with <a target=_blank href="https://fdc.nal.usda.gov/">usda fooddata central</a> or enter package values. account for cooking oils separately. sample meals are editable examples.</p><p class=gap>rep targets, rest timer, splits and xp are coaching and game rules. adjust to recovery. seek individual advice for medical conditions.</p></section><section><h2>your data</h2><p>synced to your signed-in account, with a local copy for offline use. export backups any time. cloud history keeps prior saved versions.</p>'+btn('export backup','backup()','gap')+btn('import backup','forgeSync.importFile()','gap')+btn('cloud history','forgeSync.history()','gap')+btn('install app','forgeSync.install()','gap')+'</section></div></div>'}
-const plans3='full body a',plans4='full body b',rest='recovery'
+function profile(){return '<div class=grid><div><section><h2>daily targets</h2><p>example values until edited. set calories to your own target.</p><form onsubmit="event.preventDefault();db.weight=+this.mass.value;db.kcal=+this.energy.value;db.protein=+this.pro.value;save();go(0)"><div class="row wrap">'+field('mass','body weight kg',db.weight,30,350)+field('energy','kcal',db.kcal,1,10000)+field('pro','protein g',db.protein,1,600)+'</div><div class="row wrap gap">'+btn('use 1.6 g/kg','event.preventDefault();this.form.pro.value=Math.round(this.form.mass.value*1.6)')+'<button class=primary>save targets</button></div></form><form class=item onsubmit="event.preventDefault();D().kg=+this.mass.value;save();go(3)">'+field('mass','weigh-in · '+day,D().kg||db.weight,30,350)+'<button class=gap>log weight</button></form></section><section><h2>weekly split</h2><p>planned variations stay consistent from week to week; changes apply to days without a saved workout.</p><div class="row wrap gap">'+btn('3 days','db.week=[plans3,rest,plans4,rest,plans5,rest,rest];save()')+btn('5 days','resetWeek()')+'</div>'+db.week.map((x,i)=>'<label class=gap>'+['mon','tue','wed','thu','fri','sat','sun'][i]+'<select onchange="db.week['+i+']=this.value;save()">'+opts(Object.keys(plans),x)+'</select></label>').join('')+'</section></div><div><section><h2>research & limits</h2><p class=gap><a target=_blank rel=noopener href=https://pubmed.ncbi.nlm.nih.gov/35438660/>kassiano et al. (2022)</a> reviewed exercise variation. Purposeful variation may improve regional growth and strength, while frequent random rotation can hinder progress. The split alternates movement angles and equipment between days but keeps weekly sessions consistent. Both dumbbell and barbell presses can build chest muscle; there is no established universal hypertrophy winner. <a target=_blank rel=noopener href=https://pubmed.ncbi.nlm.nih.gov/21225489/>saeterbakken et al. (2011)</a> compared acute strength and muscle activity, not long-term muscle growth.</p><p class=gap>for healthy adults. <a href="https://acsm.org/wp-content/uploads/2026/03/Resistance-Training-Position-Stand-infographic.pdf" target=_blank>acsm (2026)</a> recommends training major muscle groups at least twice a week. higher weekly volume around 10 sets per muscle can help muscle growth. build up gradually.</p><p class=gap><a target=_blank href="https://pubmed.ncbi.nlm.nih.gov/28698222/">morton et al. (2018)</a> found average gains in fat-free mass levelled off around 1.6 g protein/kg/day with resistance training. individual needs vary.</p><p class=gap>food values are rounded estimates per 100 g. compare with <a target=_blank href="https://fdc.nal.usda.gov/">usda fooddata central</a> or enter package values. account for cooking oils separately. sample meals are editable examples.</p><p class=gap>rep targets, rest timer, splits and xp are coaching and game rules. adjust to recovery. seek individual advice for medical conditions.</p></section><section><h2>your data</h2><p>synced to your signed-in account, with a local copy for offline use. export backups any time. cloud history keeps prior saved versions.</p>'+btn('export backup','backup()','gap')+btn('import backup','forgeSync.importFile()','gap')+btn('cloud history','forgeSync.history()','gap')+btn('install app','forgeSync.install()','gap')+'</section></div></div>'}
+const plans3='full body a',plans4='full body b',plans5='full body c',rest='recovery'
 function resetWeek(){db.week=['push','pull','legs & abs',rest,'upper','lower',rest];save()}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='forge-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 render()
-</script><script>
-// Original procedural rank sculpture. No external assets, tracking, or journal access.
-(() => {
-  const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let setting=null;try{setting=localStorage.getItem('forge-motion-v1')}catch{}
-  let paused=setting==='off'||(setting===null&&preference.matches);
-  let canvas=null,ctx=null,heroEl=null,frame=0,observer=null,resizer=null,visible=true,last=0,elapsed=0;
-  let width=0,height=0,points=[],stars=[],px=0,py=0,tx=0,ty=0,rank=0;
-  const TAU=Math.PI*2,colors=[[193,210,231],[229,174,136],[217,234,255],[249,218,153],[140,222,232],[157,197,255],[203,222,255]];
-  const seeded=seed=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
-  function makePoints(level){
-    const rnd=seeded(7411+level*317),p=[],s=[];
-    // Two displaced orbital bands and a smaller inclined ring around a luminous core.
-    const rings=[[1.31,.43,.18,0],[1.14,-.69,-.39,1],[.88,1.11,.32,2]];
-    for(const [radius,tilt,twist,index] of rings){
-      const count=176+level*9;
-      for(let i=0;i<count;i++){
-        const a=i/count*TAU+(rnd()-.5)*.085,rad=radius+(rnd()-.5)*.1;
-        const x=Math.cos(a)*rad,y=Math.sin(a)*rad,z=(rnd()-.5)*.085;
-        const y1=y*Math.cos(tilt)-z*Math.sin(tilt),z1=y*Math.sin(tilt)+z*Math.cos(tilt);
-        p.push({x:x*Math.cos(twist)-y1*Math.sin(twist),y:x*Math.sin(twist)+y1*Math.cos(twist),z:z1,size:.49+rnd()*1.24,phase:rnd()*TAU,ring:index,bright:rnd()>.90});
-      }
-    }
-    const core=285+level*9;
-    for(let i=0;i<core;i++){
-      const v=1-2*(i+.5)/core,a=i*2.3999632297+level*.1,r=.57+rnd()*.16,k=Math.sqrt(1-v*v);
-      p.push({x:r*k*Math.cos(a),y:r*v,z:r*k*Math.sin(a),size:.45+rnd()*.8,phase:rnd()*TAU,ring:3,bright:rnd()>.95});
-    }
-    for(let i=0;i<68;i++)s.push({x:rnd(),y:rnd(),r:.25+rnd()*.68,a:.08+rnd()*.3,phase:rnd()*TAU});
-    return [p,s];
-  }
-  function updateControl(){
-    if(!heroEl)return;
-    const button=heroEl.querySelector('.motion-control');if(!button)return;
-    button.textContent=paused?'enable motion':'pause motion';
-    button.setAttribute('aria-pressed',String(paused));
-  }
-  function resize(){
-    if(!canvas||!ctx)return;
-    const bounds=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.6);
-    width=Math.max(1,bounds.width);height=Math.max(1,bounds.height);
-    const w=Math.round(width*dpr),h=Math.round(height*dpr);
-    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-    ctx.setTransform(dpr,0,0,dpr,0,0);draw(elapsed);
-  }
-  function draw(ms){
-    if(!ctx||!width||!height)return;
-    const t=ms/1000,scale=Math.min(width*.32,height*.354),cx=width*.52,cy=height*.49;
-    const angleY=t*.11+.4+px*.35,angleX=.18+py*.3,coY=Math.cos(angleY),siY=Math.sin(angleY),coX=Math.cos(angleX),siX=Math.sin(angleX);
-    const rgb=colors[rank]||colors[0],color=rgb.join(',');
-    ctx.clearRect(0,0,width,height);
-    const halo=ctx.createRadialGradient(cx,cy,0,cx,cy,scale*1.75);
-    halo.addColorStop(0,'rgba('+color+',.11)');halo.addColorStop(.32,'rgba('+color+',.061)');halo.addColorStop(1,'rgba('+color+',0)');
-    ctx.fillStyle=halo;ctx.fillRect(0,0,width,height);
-    for(const s of stars){ctx.globalAlpha=s.a*(.82+.18*Math.sin(t*.6+s.phase));ctx.fillStyle='#dbeaff';ctx.beginPath();ctx.arc(s.x*width+px*6,s.y*height+py*5,s.r,0,TAU);ctx.fill()}
-    ctx.globalAlpha=1;
-    const projected=[];
-    for(const p of points){
-      const yRot=p.x*coY+p.z*siY,zRot=p.z*coY-p.x*siY;
-      const y=p.y*coX-zRot*siX,z=p.y*siX+zRot*coX;
-      const perspective=3.7/(3.7-z),x=cx+yRot*scale*perspective*1.04+px*11,sy=cy+y*scale*perspective+py*8;
-      const depth=Math.max(0,Math.min(1,(z+1.45)/2.9)),pulse=.83+.17*Math.sin(t*1.18+p.phase);
-      projected.push({x,y:sy,z,r:p.size*perspective*(p.ring===3?.86:1.04),alpha:(.22+depth*.74)*pulse,bright:p.bright});
-    }
-    projected.sort((a,b)=>a.z-b.z);
-    for(const p of projected){
-      if(p.bright&&p.z>-.22){ctx.globalAlpha=p.alpha*.16;ctx.fillStyle='#dcecff';ctx.beginPath();ctx.arc(p.x,p.y,p.r*3.1,0,TAU);ctx.fill();ctx.globalAlpha=p.alpha*.36;ctx.beginPath();ctx.arc(p.x,p.y,p.r*1.7,0,TAU);ctx.fill()}
-      ctx.globalAlpha=Math.min(1,p.alpha+(p.bright?.30:0));ctx.fillStyle=p.bright?'#f7fbff':'rgb('+color+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,TAU);ctx.fill();
-    }
-    ctx.globalAlpha=1;
-  }
-  function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0}
-  function tick(now){
-    if(paused||!visible||document.hidden||!canvas?.isConnected){stop();return}
-    if(!last||now-last>=31){elapsed+=last?Math.min(now-last,65):0;last=now;px+=(tx-px)*.07;py+=(ty-py)*.07;draw(elapsed)}
-    frame=requestAnimationFrame(tick);
-  }
-  function start(){if(!paused&&visible&&!document.hidden&&canvas?.isConnected&&!frame)frame=requestAnimationFrame(tick)}
-  function pointer(e){const r=heroEl.getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1));ty=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1))}
-  function leave(){tx=0;ty=0}
-  function refresh(){
-    const next=document.querySelector('.hero-canvas');
-    if(next===canvas)return;
-    stop();observer?.disconnect();resizer?.disconnect();
-    if(heroEl){heroEl.removeEventListener('pointermove',pointer);heroEl.removeEventListener('pointerleave',leave)}
-    canvas=next;ctx=null;heroEl=null;tx=ty=px=py=0;
-    if(!canvas)return;ctx=canvas.getContext('2d',{alpha:true});heroEl=canvas.closest('.hero');
-    if(!ctx||!heroEl){heroEl?.querySelector('.motion-control')?.setAttribute('hidden','');return}
-    rank=Math.max(0,Math.min(6,Number(canvas.dataset.rank)||0));[points,stars]=makePoints(rank);visible=true;
-    heroEl.addEventListener('pointermove',pointer,{passive:true});heroEl.addEventListener('pointerleave',leave,{passive:true});
-    if('ResizeObserver' in window){resizer=new ResizeObserver(resize);resizer.observe(canvas)}
-    if('IntersectionObserver' in window){observer=new IntersectionObserver(items=>{visible=items.some(x=>x.isIntersecting);visible?start():stop()});observer.observe(canvas)}
-    updateControl();resize();start();
-  }
-  function toggle(){paused=!paused;setting=paused?'off':'on';try{localStorage.setItem('forge-motion-v1',setting)}catch{}updateControl();if(paused){stop();draw(elapsed)}else start()}
-  preference.addEventListener?.('change',e=>{if(setting===null){paused=e.matches;updateControl();paused?stop():start()}});
-  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());window.addEventListener('resize',resize,{passive:true});
-  window.forgeMotion={refresh,toggle};refresh();
-})();
-
-</script><script src="/sync.js"></script></html>
+</script><script src="/avatar.js"></script><script src="/sync.js"></script></html>

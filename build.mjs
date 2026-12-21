@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync,mkdirSync,rmSync,copyFileSync,readdirSync} from 'node:fs';
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json','.png':'image/png'};
 const assets={};
-for(const name of ['index.html','sync.js','sw.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']){
+for(const name of ['index.html','sync.js','sw.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','avatar.js','physique.json']){
   const ext=name.slice(name.lastIndexOf('.'));if(!types[ext]||name==='model.js')continue;
   const binary=ext==='.png';
   let body=readFileSync(name,binary?'base64':'utf8');

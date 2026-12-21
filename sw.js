@@ -1,5 +1,5 @@
-const CACHE='forge-shell-v3';
-const assets=['/','/sync.js','/manifest.webmanifest','/icon-180.png','/icon-192.png','/icon-512.png'];
+const CACHE='forge-shell-v4';
+const assets=['/','/sync.js','/avatar.js','/physique.json','/manifest.webmanifest','/icon-180.png','/icon-192.png','/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
   for(const url of assets){

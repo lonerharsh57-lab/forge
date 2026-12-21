@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {DatabaseSync} from 'node:sqlite';
-import {validSnapshot,mergeSnapshots,same} from './model.js';
+import {validSnapshot,mergeSnapshots,same,plans,exercises,muscleGroups,muscleProgress} from './model.js';
 import worker from './dist/server/index.js';
 const start=()=>({days:{},week:['push','pull','legs & abs','recovery','upper','lower','recovery'],weight:55,kcal:2300,protein:88,custom:[]});
 const day=()=>({sets:[],food:[],water:0});
@@ -72,13 +72,31 @@ test('all existing views render and progression/rank logic works',async()=>{
   assert(validSnapshot(db));
   `,{assert,app:{},menu:{},window:{},localStorage:{getItem(){},setItem(){}},setInterval(){}});
 });
-test('rank animation is optional and journal keys stay compatible',async()=>{
-  const html=await (await worker.fetch(new Request(origin+'/'),{})).text();
-  assert(html.includes('forge-v1'));
-  assert(html.includes('forge-motion-v1'));
-  assert(html.includes('prefers-reduced-motion'));
-  assert(html.includes('cancelAnimationFrame'));
-  assert(html.includes('hero-canvas'));
-  const sw=await (await worker.fetch(new Request(origin+'/sw.js'),{})).text();
-  assert(sw.includes('forge-shell-v3'));
+test('physique assets are offline-capable and journal keys stay compatible',async()=>{
+ const html=await (await worker.fetch(new Request(origin+'/'),{})).text();
+ assert(html.includes('forge-v1'));
+ assert(html.includes('physique-canvas'));
+ assert(!html.includes('hero-canvas" data-rank'));
+ const sw=await (await worker.fetch(new Request(origin+'/sw.js'),{})).text();
+ assert(sw.includes('forge-shell-v4'));
+ for(const path of ['/avatar.js','/physique.json'])assert(sw.includes(path));
+ const asset=await (await worker.fetch(new Request(origin+'/physique.json'),{})).json();
+ assert.equal(asset.groups.length,muscleGroups.length);
+ assert.equal(Buffer.from(asset.base,'base64').length,asset.vertexCount*6);
+ assert.equal(Buffer.from(asset.delta,'base64').length,asset.vertexCount*6);
+ assert.equal(Buffer.from(asset.masks,'base64').length,asset.vertexCount*4);
+ assert.equal(Buffer.from(asset.indices,'base64').length,asset.triangles*6);
+});
+test('planned split varies movements while IDs and logged data remain compatible',()=>{
+ const week=['push','pull','legs & abs','upper','lower'].flatMap(k=>plans[k]);
+ assert.equal(new Set(week).size,week.length);
+ assert(plans.push.includes(0));assert(plans.upper.includes(20));assert.equal(exercises[0][0],'incline dumbbell press');
+ assert(plans['full body c'].length>0);
+ const d=start();d.days[date]={...day(),plan:'upper',moves:[20],sets:[{i:20,k:30,r:8,left:2}]};assert(validSnapshot(d));
+});
+test('muscle ranks advance independently and cap a qualifying group at one day',()=>{
+ const d=start();for(let i=1;i<=3;i++){d.days['2026-12-0'+i]={...day(),sets:Array.from({length:3},()=>({i:0,k:15,r:10,left:2}))}}
+ let ranks=muscleProgress(d);assert.equal(ranks.chest.rank,'bronze');assert.equal(ranks.chest.days,3);assert.equal(ranks.quads.rank,'iron');assert.equal(ranks.triceps.days,0);assert(ranks.chest.shape>ranks.quads.shape);
+ d.days['2026-12-04']={...day(),sets:Array.from({length:7},()=>({i:19,k:30,r:8,left:2}))};
+ ranks=muscleProgress(d);assert.equal(ranks.quads.days,1);assert.equal(ranks.chest.days,3);
 });
