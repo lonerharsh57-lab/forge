@@ -1,6 +1,8 @@
 # Forge 4.0.0 · desktop and iOS
 
-Offline training and meal journal. This is an unsigned preview. The native installation and iOS build still need device testing.
+Offline training and meal journal. This is an unsigned preview. [Windows preview](https://github.com/lonerharsh57-lab/forge/releases/tag/4.0.0-preview.1) · [Build results and simulator artifact](https://github.com/lonerharsh57-lab/forge/actions/runs/50962011457) · [Training methodology](methodology.md)
+
+![Overview with example data](forge-overview.png)
 
 ## Install on Windows 10 or 11 x64
 
@@ -35,7 +37,7 @@ npm install --ignore-scripts --no-save @sparticuz/chromium@158.0.1 playwright-co
 node ui.test.mjs
 ~~~
 
-On macOS with Xcode, install XcodeGen and run the following. Open Forge.xcodeproj to select a development team and unique bundle identifier for a device. A signed distribution needs Apple credentials and a distribution icon catalog. The iOS target uses SwiftUI, UIKit, WKWebView and local resources shared with Windows. It is uncompiled here.
+On macOS with Xcode, install XcodeGen and run the following. Open Forge.xcodeproj to select a development team and unique bundle identifier for a device. A signed distribution needs Apple credentials and a distribution icon catalog. The iOS target uses SwiftUI, UIKit, WKWebView and local resources shared with Windows. The simulator target compiled in CI. Installation on an iPhone needs signing.
 
 ~~~sh
 brew install xcodegen
@@ -57,4 +59,4 @@ The workflow belongs at .github/workflows/forge.yml in the repository root. It d
 
 Nine Node tests passed on Linux including duplicate saves, rollback on abrupt exit, migration, corrupt revision detection, restore, nutrition, split generation, rank changes, all 18 vector regions and recommendation rules. The encryption test uses a test adapter. The offline Chromium integration test passed at 390, 900 and 1440 pixels for navigation, then exercised set entry, edits, deletion, pause, resume, reload, substitutions, a custom day, recipe and meal entry, hydration, bodyweight, muscle selection, split, unit changes and JSON replacement. Screenshots show synthetic data in the renderer. No demo records are seeded into the shipped app.
 
-Windows install, upgrade, uninstall, native dialogs, OS encryption, physical photo capture, Apple builds and CI have not been verified on their target hosts. Check these before everyday use. The custom food field supports manual barcode lookup only. There are no exercise videos, automated form analysis, or live food database calls. The illustration uses scaled paths, not measured body composition. No guarantee against data loss is possible. Confirm backups restore on a second device before deleting your original data.
+[Run 2](https://github.com/lonerharsh57-lab/forge/actions/runs/50962011457) passed the Linux tests, iOS simulator compilation and a Windows build. The Windows runner installed its own build, checked for the Forge window and SQLite file, closed the app, uninstalled it and verified that the database remained. The attached release installer was separately packaged on Linux from the same app source. Upgrades with real journals, native dialogs, encryption round trips on Windows, physical photo capture, iOS runtime and device signing remain unverified. Check these before everyday use. The custom food field supports manual barcode lookup only. There are no exercise videos, automated form analysis, or live food database calls. The illustration uses scaled paths, not measured body composition. No guarantee against data loss is possible. Confirm backups restore on a second device before deleting your original data.
