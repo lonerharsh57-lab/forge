@@ -1,0 +1,66 @@
+name: Forge
+on:
+  workflow_dispatch:
+  push:
+    paths: ['desktop/**', '.github/workflows/forge.yml']
+    tags: ['v4.*']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - working-directory: desktop
+        run: |
+          npm test
+          npm install --ignore-scripts --no-save @sparticuz/chromium@158.0.1 playwright-core@1.66.1
+          node ui.test.mjs
+  windows:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - working-directory: desktop
+        shell: pwsh
+        run: |
+          npm ci
+          choco install nsis -y
+          $env:MAKENSIS = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          npm run dist:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Forge-Windows
+          path: desktop/release/*.exe
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: desktop
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -project Forge.xcodeproj -scheme Forge -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Forge-Simulator
+          path: desktop/build/Build/Products/*-iphonesimulator/Forge.app
+  release:
+    needs: windows
+    if: startsWith(github.ref, 'refs/tags/v4.')
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Forge-Windows
+      - run: gh release create "$GITHUB_REF_NAME" *.exe --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
