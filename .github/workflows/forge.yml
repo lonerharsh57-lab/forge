@@ -10,8 +10,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
       - working-directory: desktop
@@ -23,8 +23,8 @@ jobs:
     needs: test
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
       - working-directory: desktop
@@ -34,6 +34,27 @@ jobs:
           choco install nsis -y
           $env:MAKENSIS = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
           npm run dist:win
+      - name: Verify install, startup, storage and uninstall
+        shell: pwsh
+        working-directory: desktop
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $setup = (Get-Item release/forge-setup-4.0.0.exe).FullName
+          $app = "$env:LOCALAPPDATA\Programs\Forge"
+          $db = "$env:APPDATA\Forge\journal.sqlite"
+          if ((Test-Path $app) -or (Test-Path $db)) { throw 'Smoke test needs a fresh runner' }
+          $install = Start-Process -FilePath $setup -ArgumentList '/S' -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw 'Install failed' }
+          $p = Start-Process -FilePath "$app\Forge.exe" -PassThru
+          for ($n=0; $n -lt 40; $n++) {
+            Start-Sleep -Milliseconds 500
+            $p.Refresh()
+            if ($p.MainWindowTitle -eq 'Forge') { break }
+          }
+          if ($p.HasExited -or $p.MainWindowTitle -ne 'Forge' -or !(Test-Path $db)) { throw "Launch failed. Window $($p.MainWindowTitle)" }
+          if (!$p.CloseMainWindow() -or !$p.WaitForExit(15000)) { throw 'Shutdown failed' }
+          $uninstall = Start-Process -FilePath "$app\Uninstall.exe" -ArgumentList '/S' -Wait -PassThru
+          if ($uninstall.ExitCode -ne 0 -or (Test-Path "$app\Forge.exe") -or !(Test-Path $db)) { throw 'Uninstall or journal retention failed' }
       - uses: actions/upload-artifact@v4
         with:
           name: Forge-Windows
@@ -41,7 +62,7 @@ jobs:
   ios:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - working-directory: desktop
         run: |
           brew install xcodegen
