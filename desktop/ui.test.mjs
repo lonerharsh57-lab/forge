@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 const browser = await chromium.launch({
-  args: c.args,
-  executablePath: await c.executablePath(),
+  args: process.env.CI ? [] : c.args,
+  executablePath: process.env.CI ? "/usr/bin/google-chrome" : await c.executablePath(),
 });
 try {
   const page = await browser.newPage({ offline: true });
@@ -30,7 +30,7 @@ try {
       history: () => ({ ok: true, value: [] }),
     };
   });
-  page.setDefaultTimeout(12000);
+  page.setDefaultTimeout(30000);
   await page.goto(pathToFileURL(resolve("index.html")).href);
   let run = (s) => page.evaluate(s),
     click = async (name) =>
@@ -40,12 +40,12 @@ try {
       )
         .getByRole("button", { name, exact: true })
         .first()
-        .click(),
+        .click({noWaitAfter:true}),
     fill = (name, v) => page.locator("dialog [name=" + name + "]").fill(v + "");
   for (let width of [390, 900, 1440]) {
     await page.setViewportSize({ width, height: 880 });
     for (let i = 0; i < 6; i++) {
-      await page.locator("nav button").nth(i).click();
+      await page.locator("nav button").nth(i).click({noWaitAfter:true});
       assert.equal(await run("page"), i);
       assert.ok((await run("document.body.scrollWidth")) <= width);
     }
@@ -82,7 +82,7 @@ try {
     .locator("dialog")
     .getByText("Swap", { exact: true })
     .first()
-    .click();
+    .click({noWaitAfter:true});
   await click("Exercises");
   await click("Custom exercise");
   await fill("name", "Custom row");
@@ -94,7 +94,7 @@ try {
   assert.equal(await run("stats.overall.count"), 1);
   await click("Nutrition");
   await click("Log food");
-  await page.locator("dialog .line").first().click();
+  await page.locator("dialog .line").first().click({noWaitAfter:true});
   await fill("g", 100);
   await click("Save");
   assert.equal(await run("totals(eaten(day),food)[0]"), 379);
